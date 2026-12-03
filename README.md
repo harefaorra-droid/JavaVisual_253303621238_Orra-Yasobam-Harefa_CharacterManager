@@ -6,4 +6,26 @@ Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil isAlive(
 ![Screenshot Output Terminal AP3](Bukti_Tp_3.png)
 
 Struktur Folder Project
+CharacterManager/                  
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── model/          
+│               │   ├── Character.java
+│               │   │── CharacterType.java
+│               │   └── CharacterManager.java
+│               └── Main.java        
+│
+│
+│──Bukti_Tp_3.png
+│──Bukti_Tp_6.png
+└──README.md
 
+### AP6 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
+Rasional / Alasan Fitur Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter mana yang memiliki statistik tertinggi (terkuat) merupakan fitur analisis data yang sangat krusial. Fitur findStrongest() ditambahkan untuk mempermudah sistem dalam menyaring karakter dengan daya serang (attackPower) paling mendominasi tanpa mengharuskan layer aplikasi melakukan pengurutan (sorting) manual di sisi luar.
+
+Menjaga Prinsip OOP & Enkapsulasi Defensive Design: Method mengembalikan satu objek Character tunggal atau nilai null apabila sistem belum memiliki data karakter sama sekali. No Information Leakage: Struktur data internal ArrayList characterList milik CharacterManager tetap terkunci rapat di dalam class (private). Akses luar murni hanya mendapatkan hasil kalkulasi/pencarian objek spesifik tanpa diberi celah untuk memodifikasi atau menambah isi list secara ilegal.
+
+## Screenshot Output Terminal ap6
+![Screenshot Output Terminal AP6](Bukti_Tp_6.png)
