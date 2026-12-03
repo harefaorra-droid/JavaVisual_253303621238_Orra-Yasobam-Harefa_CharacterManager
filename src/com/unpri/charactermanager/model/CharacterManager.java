@@ -66,6 +66,16 @@ public class CharacterManager {
         return totalLevels / characterList.size();
     }
 
+    public Character findStrongest() {
+        Character strongest = null;
+        for (Character character : characterList) {
+            if (strongest == null || character.getAttackPower() > strongest.getAttackPower()) {
+                strongest = character;
+            }
+        }
+        return strongest;
+    }
+
     public ArrayList<Character> findByType(CharacterType type) {
         ArrayList<Character> matches = new ArrayList<>();
         for (Character character : characterList) {

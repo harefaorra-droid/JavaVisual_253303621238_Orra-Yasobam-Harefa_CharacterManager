@@ -9,11 +9,12 @@ public class Character {
 
     // ===== ATRIBUT (private — tidak bisa diakses langsung dari luar class) =====
     private int id;
-    private String name;
-    private CharacterType type;
+    private final String name;
+    private final CharacterType type;
     private int level;
     private int hitPoints;
     private int attackPower;
+    private int mana; // TUGAS 1: Atribut private baru bertipe int
 
     // ===== CONSTRUCTOR 1: untuk membuat karakter BARU =====
     // Dipakai saat user membuat karakter dari form (belum punya id dari database)
@@ -23,6 +24,7 @@ public class Character {
         this.level = level;
         this.hitPoints = calculateBaseHP();      // HP dihitung otomatis dari level
         this.attackPower = calculateBaseAttack(); // Attack dihitung otomatis dari level
+        this.mana = 0;                           // Nilai awal default untuk mana
     }
 
     // ===== CONSTRUCTOR 2: untuk MEMUAT karakter dari database =====
@@ -34,6 +36,7 @@ public class Character {
         this.level = level;
         this.hitPoints = hitPoints;
         this.attackPower = attackPower;
+        this.mana = 0;                           // Nilai awal default untuk mana
     }
 
     // ===== HELPER PRIVATE: hanya dipakai internal class ini =====
@@ -52,22 +55,41 @@ public class Character {
     public int getLevel() { return level; }
     public int getHitPoints() { return hitPoints; }
     public int getAttackPower() { return attackPower; }
+    
+    // TUGAS 2: Getter untuk mana
+    public int getMana() { 
+        return mana; 
+    }
 
     // ===== SETTER: cara AMAN mengubah atribut, dengan VALIDASI =====
     public void setId(int id) {
         this.id = id;
     }
 
+    // TUGAS 2: Setter untuk mana dengan validasi tidak boleh negatif
+    public void setMana(int mana) {
+        if (mana < 0) {
+            System.out.println("Error: Mana tidak boleh negatif!");
+        } else {
+            this.mana = mana;
+        }
+    }
+
     public void setLevel(int level) {
-        if (level < 1) {
+        if (level < 1) {                       // validasi: level tidak boleh kurang dari 1
             throw new IllegalArgumentException("Level minimal adalah 1");
         }
         this.level = level;
-        this.hitPoints = calculateBaseHP();
+        this.hitPoints = calculateBaseHP();      // statistik dihitung ULANG setiap level berubah
         this.attackPower = calculateBaseAttack();
     }
 
-    // ===== toString(): representasi teks object, berguna untuk debugging =====
+    // TUGAS 3: Method isAlive() mengembalikan true jika hitPoints > 0
+    public boolean isAlive() {
+        return this.hitPoints > 0;
+    }
+
+    // ===== toString(): TUGAS 4: Ditambahkan atribut mana ke dalam teks =====
     @Override
     public String toString() {
         return "Character{id=" + id +
@@ -75,6 +97,23 @@ public class Character {
                ", type=" + type +
                ", level=" + level +
                ", hp=" + hitPoints +
-               ", atk=" + attackPower + '}';
+               ", atk=" + attackPower +
+               ", mana=" + mana + '}'; // Ditambahkan di sini
     }
-}
+
+    // ===== equals(): membandingkan ISI DATA, bukan alamat memori =====
+    // Dua Character dianggap "sama" jika NAMA-nya identik (case-sensitive)
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;                    // optimasi: jika memang object yang sama persis
+        if (!(obj instanceof Character)) return false;    // jika bukan Character, pasti tidak sama
+        Character other = (Character) obj;                // casting aman karena sudah dicek instanceof
+        return this.name.equals(other.name);               // bandingkan isi atribut name (String punya equals sendiri)
+    }
+
+    @Override
+    public int hashCode() {
+        return name.hashCode();
+    }
+
+}   // kurung kurawal penutup CLASS Character
