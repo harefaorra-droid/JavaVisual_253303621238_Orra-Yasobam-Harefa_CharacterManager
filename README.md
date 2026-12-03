@@ -17,6 +17,7 @@ CharacterManager/
 │   │            │   └── CharacterManager.java
 │   │            └── view
 │   │                │── AppTheme.java
+│   │                │── MainWindow.java
 │   │                └── MainWindow.java
 │   │            
 │   └────────────── Main.java        
@@ -30,6 +31,8 @@ CharacterManager/
 │──Ukuran_Awal.png
 │──Dilebarkan.png
 │──Minimized.png
+│──Buktu_Tp_14_Sebelum.png
+│──Bukti_Tp_14_Sesudah.png
 └──README.md
 
 ### AP6 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
@@ -98,4 +101,30 @@ SOUTH (Status Bar)	Tetap mengunci posisi di bagian terbawah jendela. Teks sistem
 ![Jendela Dilebarkan](Dilebarkan.png)
 3.Jendela Dikecilkan (Minimized / Vertikal Scrollbar Aktif):
 ![Jendela Dikecilkan](Minimized.png)
+
+### AP19 — Form Input Karakter dan Validasi Data
+AP19 mengembangkan aplikasi Character Manager dari GUI yang hanya menampilkan data menjadi aplikasi yang dapat menerima karakter baru melalui form. Perubahan ini membagi tanggung jawab antara Model dan View: Model menjaga aturan data, sedangkan View membaca input, memberi umpan balik, dan memperbarui tampilan.
+
+1.Validasi pada Model
+Konstruktor utama Character memeriksa bahwa nama tidak null atau kosong, role sudah dipilih, dan level berada pada rentang 1–99. Input yang melanggar aturan akan menghasilkan IllegalArgumentException. Pemeriksaan ini menjaga data tetap valid meskipun karakter dibuat dari jalur selain form.
+
+CharacterManager.isNameTaken(String name) memeriksa seluruh karakter untuk menemukan nama yang sama tanpa membedakan huruf besar dan kecil. Dengan demikian, nama seperti “Arjuna” dan “arjuna” dianggap duplikat.
+
+2.Form Tambah Karakter
+CharacterFormPanel menjadi panel input di sisi kiri jendela. Form menyediakan kolom nama, pilihan role dari CharacterType, spinner level 1–99, tombol Simpan, serta label pesan. Sebelum data dikirim ke Model, nama dibersihkan dengan trim() dan divalidasi: nama wajib diisi, panjangnya 3–20 karakter, hanya berisi huruf dan spasi, serta belum digunakan.
+
+Jika input tidak valid, form menampilkan pesan error dan menandai field terkait. Jika penyimpanan berhasil, form mengosongkan input, menampilkan pesan sukses, lalu menjalankan callback agar jendela memperbarui daftar karakter.
+
+Warna pesan diletakkan di palet tema AppThema: ERROR memakai #ff7675 dan SUCCESS memakai #55efc4. Warna terang tersebut membantu pesan tetap terbaca pada latar gelap.
+
+3.Pembaruan Daftar di MainWindow
+MainWindow menerima CharacterManager, bukan salinan daftar karakter, sehingga dapat menampilkan data terbaru. Method refreshList() menghapus kartu lama, membangun ulang kartu berdasarkan manager.getAllCharacters(), lalu memanggil revalidate() dan repaint() agar perubahan langsung terlihat tanpa perlu mengubah ukuran jendela. Jumlah karakter pada header dan status bar turut diperbarui.
+
+Main.java menginisialisasi delapan karakter contoh dan menyerahkan objek manager ke MainWindow. Tangkapan layar aplikasi menunjukkan form, daftar karakter, jumlah karakter, serta legenda role dalam satu jendela.
+
+## Screenshot Output (sebelum vs sesudah)
+Sebelum
+![Sebelum](Buktu_Tp_14_Sebelum.png)
+Sesudah
+![Sesudah](Bukti_Tp_14_Sesudah.png)
 

@@ -39,6 +39,10 @@ public class CharacterManager {
         return null;
     }
 
+    public boolean isNameTaken(String name) {
+        return findByName(name) != null;
+    }
+
     public boolean removeCharacter(String name) {
         Character character = findByName(name);
         if (character == null) {
