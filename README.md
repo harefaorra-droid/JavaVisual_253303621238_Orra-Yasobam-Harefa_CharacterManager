@@ -5,21 +5,25 @@ Aplikasi ini adalah sistem manajemen karakter sederhana berbasis teks (Console-b
 Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil isAlive(). Main.java sekarang menjalankan demo CRUD v0.2.
 ![Screenshot Output Terminal AP3](Bukti_Tp_3.png)
 
-Struktur Folder Project
+# Struktur Folder Project
 CharacterManager/                  
 ├── src/
-│   └── com/
-│       └── unpri/
-│           └── charactermanager/
-│               ├── model/          
-│               │   ├── Character.java
-│               │   │── CharacterType.java
-│               │   └── CharacterManager.java
-│               └── Main.java        
+│   │── com/
+│   │    └── unpri/
+│   │        └── charactermanager/
+│   │            ├── model/          
+│   │            │   ├── Character.java
+│   │            │   │── CharacterType.java
+│   │            │   └── CharacterManager.java
+│   │            └── view
+│   │                └── MainWindow.java
+│   │            
+│   └────────────── Main.java        
 │
 │
 │──Bukti_Tp_3.png
 │──Bukti_Tp_6.png
+│──Bukti_Tp_10.png
 └──README.md
 
 ### AP6 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
@@ -29,3 +33,11 @@ Menjaga Prinsip OOP & Enkapsulasi Defensive Design: Method mengembalikan satu ob
 
 ## Screenshot Output Terminal ap6
 ![Screenshot Output Terminal AP6](Bukti_Tp_6.png)
+
+### AP10 — Character Manager GUI dan Statistik Karakter
+Aliran Data dan Penerapan MVC Aliran data aplikasi dimulai dari Main.java, yang membuat objek Character dan menambahkan data karakter ke CharacterManager. Selanjutnya, Main.java mengambil daftar karakter melalui method getAllCharacters() dan mengirimkannya ke MainWindow untuk ditampilkan dalam antarmuka Java Swing. Dalam konsep MVC, package model bertanggung jawab terhadap data dan logika karakter, sedangkan MainWindow berperan sebagai bagian View yang menampilkan data kepada pengguna. Main.java mengatur proses inisialisasi dan menghubungkan Model dengan View, sementara statistik rata-rata level dihitung berdasarkan daftar karakter yang diterima oleh View.
+
+Karakter Baru dan Alasan Pemilihan Tipe/Level Dua karakter baru ditambahkan untuk memenuhi kebutuhan minimal lima karakter sekaligus memberikan variasi tipe dan level pada aplikasi. Srikandi — ARCHER, Level 2: Dipilih sebagai karakter pemanah dengan level awal yang relatif rendah untuk menunjukkan variasi statistik pada karakter yang masih berkembang. Bima — WARRIOR, Level 6: Dipilih sebagai karakter petarung dengan level lebih tinggi untuk memberikan perbandingan statistik dengan karakter berlevel rendah serta membantu menguji perhitungan rata-rata level. Penambahan karakter dengan tipe dan level yang berbeda memungkinkan aplikasi menampilkan data yang lebih bervariasi dan menguji apakah statistik rata-rata level dihitung berdasarkan seluruh karakter secara akurat.
+
+## Screenshot Output Terminal ap10
+![Screenshot Output Terminal AP10](Bukti_Tp_10.png)
